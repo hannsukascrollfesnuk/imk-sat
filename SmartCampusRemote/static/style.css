@@ -1,0 +1,224 @@
+/*
+  Smart Campus Remote - CSS
+  Tema kampus: biru & putih, modern dan responsif untuk smartphone.
+*/
+
+:root{
+  --blue-900:#08306b;
+  --blue-800:#0b3a8a;
+  --blue-600:#1677ff;
+  --blue-500:#2f8cff;
+  --blue-100:#e8f3ff;
+
+  --text:#0a1b3a;
+  --muted:#4b5b78;
+
+  --card:#ffffff;
+  --border: rgba(8,48,107,0.12);
+  --shadow: 0 10px 30px rgba(8,48,107,0.10);
+
+  --danger:#e11d48;
+  --success:#16a34a;
+}
+
+*{box-sizing:border-box;}
+html,body{height:100%;}
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color:var(--text);
+  background:
+    radial-gradient(900px 400px at 10% 0%, rgba(22,119,255,0.20), transparent 55%),
+    radial-gradient(900px 500px at 90% 20%, rgba(47,140,255,0.14), transparent 55%),
+    linear-gradient(180deg, #f7fbff 0%, #ffffff 40%);
+}
+
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  padding:16px;
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+
+.logo{
+  width:44px;
+  height:44px;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(135deg, rgba(22,119,255,0.18), rgba(47,140,255,0.08));
+  border: 1px solid rgba(22,119,255,0.25);
+}
+
+.title{
+  margin:0;
+  font-size:18px;
+  letter-spacing:0.2px;
+}
+
+.subtitle{
+  margin:4px 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.35;
+}
+
+.statusBox{
+  min-width: 210px;
+  max-width: 340px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 8px 22px rgba(8,48,107,0.08);
+}
+
+.statusTitle{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+  font-weight:600;
+}
+
+.statusText{
+  font-size:14px;
+  font-weight:800;
+}
+
+.statusDetail{
+  margin-top:4px;
+  font-size:12px;
+  color:var(--muted);
+  word-break: break-word;
+}
+
+.wrap{
+  padding: 14px 16px 26px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.introCard{
+  padding: 14px 14px;
+  margin-bottom: 12px;
+}
+
+.gridCard{
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.helpCard{
+  padding: 14px;
+}
+
+.h2{
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.5;
+  font-size: 13.5px;
+}
+
+.ol{
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 13.5px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.appBtn{
+  appearance:none;
+  border: 1px solid rgba(22,119,255,0.18);
+  background: linear-gradient(180deg, rgba(22,119,255,0.10), rgba(255,255,255,0.90));
+  border-radius: 16px;
+  padding: 14px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  cursor:pointer;
+  transition: transform .08s ease, box-shadow .12s ease, border-color .12s ease;
+  min-height: 92px;
+}
+
+.appBtn:hover{
+  box-shadow: 0 14px 26px rgba(22,119,255,0.14);
+  border-color: rgba(22,119,255,0.35);
+  transform: translateY(-1px);
+}
+
+.appBtn:active{
+  transform: translateY(0px) scale(0.99);
+}
+
+.appBtn:disabled{
+  opacity:0.65;
+  cursor:not-allowed;
+}
+
+.appIcon{
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(22,119,255,0.12);
+  border: 1px solid rgba(22,119,255,0.22);
+  font-size: 14px;
+}
+
+.appLabel{
+  font-weight: 800;
+  font-size: 13px;
+  text-align:center;
+  color: var(--blue-900);
+}
+
+@media (min-width: 740px){
+  .grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .title{ font-size: 20px; }
+  .wrap{ padding: 18px 18px 30px; }
+}
+
+@media (max-width: 420px){
+  .topbar{ flex-direction: column; align-items: stretch; }
+  .statusBox{ min-width: unset; }
+  .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+

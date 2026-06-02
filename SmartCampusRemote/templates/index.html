@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Smart Campus Remote</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🏫</div>
+      <div>
+        <h1 class="title">Smart Campus Remote</h1>
+        <p class="subtitle">Ubah smartphone menjadi remote untuk laptop di WiFi yang sama</p>
+      </div>
+    </div>
+
+    <div class="statusBox">
+      <div class="statusTitle">Status Terakhir</div>
+      <div id="statusText" class="statusText">Siap</div>
+      <div id="statusDetail" class="statusDetail">—</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card introCard">
+      <h2 class="h2">Pilih aplikasi</h2>
+      <p class="p">
+        Tekan tombol untuk membuka aplikasi berikut di laptop Windows.
+        Jika berhasil, status akan tampil di bagian atas.
+      </p>
+    </section>
+
+    <section class="card gridCard">
+      <div class="grid" role="grid" aria-label="Grid aplikasi">
+        <!-- Dibangun server-side dari variabel apps -->
+        {% for key, label in apps %}
+        <button class="appBtn" data-app="{{ key }}" type="button">
+          <span class="appIcon">⬤</span>
+          <span class="appLabel">{{ label }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card helpCard">
+      <h2 class="h2">Cara pakai</h2>
+      <ol class="ol">
+        <li>Buka aplikasi ini di smartphone.</li>
+        <li>Pastikan smartphone dan laptop server ada di WiFi yang sama.</li>
+        <li>Tekan tombol untuk membuka aplikasi.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
+
